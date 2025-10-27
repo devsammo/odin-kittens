@@ -1,0 +1,1 @@
+This is part of The Odin Project. An application built using Ruby on Rails and the Flickr API.
