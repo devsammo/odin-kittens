@@ -1,12 +1,25 @@
 <%= link_to "Add a Kitten", new_kitten_path %>
 
-<% @kittens.each do |kitten| %>
-<div>
-  <p>Name:<%= kitten.name %></p>
-  <p>Age:<%= kitten.age %></p>
-  <p>Cuteness:<%= kitten.cuteness %></p>
-  <p>Softness:<%= kitten.softness %></p>
-  <%= link_to "Show Kitten", kitten_path(kitten.id) %>
-</div>
-  
-<% end %>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Name</th>
+      <th scope="col">Age</th>
+      <th scope="col">Cuteness</th>
+      <th scope="col">Softness</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @kittens.each do |kitten| %>
+      <tr>
+        <th scope="row"><%= kitten.id %></th>
+        <td><%= kitten.name %></td>
+        <td><%= kitten.age %></td>
+        <td><%= kitten.cuteness %></td>
+        <td><%= kitten.softness %></td>
+        <td><%= link_to "Show Kitten", kitten_path(kitten.id) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
