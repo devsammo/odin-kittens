@@ -1,0 +1,12 @@
+<%= link_to "Add a Kitten", new_kitten_path %>
+
+<% @kittens.each do |kitten| %>
+<div>
+  <p>Name:<%= kitten.name %></p>
+  <p>Age:<%= kitten.age %></p>
+  <p>Cuteness:<%= kitten.cuteness %></p>
+  <p>Softness:<%= kitten.softness %></p>
+  <%= link_to "Show Kitten", kitten_path(kitten.id) %>
+</div>
+  
+<% end %>
