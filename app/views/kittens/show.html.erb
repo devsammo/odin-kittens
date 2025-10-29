@@ -1,7 +1,10 @@
 <div class="mt-2 mx-2">
+  <p>#<%= @kitten.id %></p>
   <p>Name: <%= @kitten.name %></p>
   <p>Age: <%= @kitten.age %></p>
   <p>Cuteness: <%= @kitten.cuteness %></p>
   <p>Softness: <%= @kitten.softness %></p>
+  <%= link_to "Edit Kitten", edit_kitten_path %>
+  <%= button_to "Delete Kitten", kitten_path(@kitten), method: :delete %>
   <%= link_to "Return to home", root_path %>
 </div>

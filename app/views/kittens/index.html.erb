@@ -1,25 +1,29 @@
-<%= link_to "Add a Kitten", new_kitten_path %>
-
-<table class="table">
-  <thead>
-    <tr>
-      <th scope="col">#</th>
-      <th scope="col">Name</th>
-      <th scope="col">Age</th>
-      <th scope="col">Cuteness</th>
-      <th scope="col">Softness</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @kittens.each do |kitten| %>
+<div class="d-flex flex-column m-5">
+  <%= link_to "Add a Kitten", new_kitten_path %>
+  <%= flash[:notice] %>
+  <%= flash[:alert] %>
+  <table class="table">
+    <thead>
       <tr>
-        <th scope="row"><%= kitten.id %></th>
-        <td><%= kitten.name %></td>
-        <td><%= kitten.age %></td>
-        <td><%= kitten.cuteness %></td>
-        <td><%= kitten.softness %></td>
-        <td><%= link_to "Show Kitten", kitten_path(kitten.id) %></td>
+        <th scope="col">#</th>
+        <th scope="col">Name</th>
+        <th scope="col">Age</th>
+        <th scope="col">Cuteness</th>
+        <th scope="col">Softness</th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      <% @kittens.each do |kitten| %>
+        <tr>
+          <th scope="row"><%= kitten.id %></th>
+          <td><%= kitten.name %></td>
+          <td><%= kitten.age %></td>
+          <td><%= kitten.cuteness %></td>
+          <td><%= kitten.softness %></td>
+          <td><%= link_to "Show Kitten", kitten %></td>
+          <td><%= button_to "Delete Kitten", kitten_path(kitten), method: :delete %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
